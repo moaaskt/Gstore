@@ -32,11 +32,61 @@ class CarrinhoController extends BaseController
 
         $resultado = $this->carrinhoService->adicionar($produtoId, $quantidade, $variacaoId);
 
+        // Quick-add da vitrine (Editorial Street): resposta JSON pro drawer,
+        // sem mudar o fluxo clássico com redirect.
+        if ($this->request->isAJAX()) {
+            if (!$resultado['ok']) {
+                return $this->response->setStatusCode(422)->setJSON([
+                    'ok'   => false,
+                    'erro' => $resultado['erro'],
+                ]);
+            }
+
+            return $this->respostaSacolaJson();
+        }
+
         if (!$resultado['ok']) {
             return redirect()->back()->with('error', $resultado['erro']);
         }
 
         return redirect()->to(site_url('carrinho'))->with('success', 'Produto adicionado ao carrinho!');
+    }
+
+    /**
+     * Estado da sacola em JSON pro drawer: itens, totais e contagem.
+     */
+    private function respostaSacolaJson()
+    {
+        $itens      = [];
+        $totalItens = 0;
+
+        foreach ($this->carrinhoService->getCarrinho() as $cartKey => $item) {
+            $imagem    = $item['imagem'] ?? '';
+            $imagemUrl = $imagem === ''
+                ? base_url('uploads/produtos/sem_imagem.png')
+                : (strpos($imagem, 'http') === 0 ? $imagem : base_url('uploads/produtos/' . $imagem));
+
+            $quantidade  = (int) ($item['quantidade'] ?? 0);
+            $totalItens += $quantidade;
+
+            $itens[] = [
+                'cart_key'      => $cartKey,
+                'id'            => $item['id'] ?? null,
+                'nome'          => $item['nome'] ?? '',
+                'nome_variacao' => $item['nome_variacao'] ?? '',
+                'preco'         => (float) ($item['preco'] ?? 0),
+                'quantidade'    => $quantidade,
+                'imagem_url'    => $imagemUrl,
+                'subtotal_item' => (float) ($item['preco'] ?? 0) * $quantidade,
+            ];
+        }
+
+        return $this->response->setJSON([
+            'ok'          => true,
+            'itens'       => $itens,
+            'total_itens' => $totalItens,
+            'totais'      => $this->carrinhoService->calcularTotais(),
+        ]);
     }
 
     public function atualizar()
@@ -45,6 +95,17 @@ class CarrinhoController extends BaseController
         $quantidade = (int) $this->request->getPost('quantidade');
 
         $resultado = $this->carrinhoService->atualizar($cartKey, $quantidade);
+
+        if ($this->request->isAJAX()) {
+            if (!$resultado['ok']) {
+                return $this->response->setStatusCode(422)->setJSON([
+                    'ok'   => false,
+                    'erro' => $resultado['erro'],
+                ]);
+            }
+
+            return $this->respostaSacolaJson();
+        }
 
         if (!$resultado['ok']) {
             return redirect()->to(site_url('carrinho'))->with('error', $resultado['erro']);
@@ -56,6 +117,11 @@ class CarrinhoController extends BaseController
     public function remover($cartKey = null)
     {
         $this->carrinhoService->remover($cartKey);
+
+        if ($this->request->isAJAX()) {
+            return $this->respostaSacolaJson();
+        }
+
         return redirect()->to(site_url('carrinho'))->with('success', 'Produto removido do carrinho!');
     }
 
