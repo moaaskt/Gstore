@@ -4,111 +4,185 @@
 
 <?= $this->section('content') ?>
 
-    <!-- ===== HERO BANNER ===== -->
-    <section class="hero-banner mb-5">
-        <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
-            <div class="carousel-indicators">
-                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
-            </div>
-            <div class="carousel-inner rounded-4 overflow-hidden shadow-sm">
-                <div class="carousel-item active">
-                    <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&q=80&w=1600&h=500" class="d-block w-100 object-fit-cover" style="height: 500px;" alt="Nova Coleção">
-                    <div class="carousel-caption d-flex flex-column align-items-center justify-content-center h-100">
-                        <div class="bg-dark bg-opacity-50 p-4 p-md-5 rounded-3 glassmorphism-overlay text-center">
-                            <h2 class="display-4 fw-bold text-white mb-3">Nova Coleção Streetwear</h2>
-                            <p class="lead text-light mb-4">Descubra as últimas tendências urbanas para o seu dia a dia.</p>
-                            <a href="#lista-produtos" class="btn btn-primary btn-lg rounded-pill px-5 fw-bold cta-button">Comprar Agora</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="carousel-item">
-                    <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&q=80&w=1600&h=500" class="d-block w-100 object-fit-cover" style="height: 500px;" alt="Acessórios Exclusivos">
-                    <div class="carousel-caption d-flex flex-column align-items-center justify-content-center h-100">
-                        <div class="bg-dark bg-opacity-50 p-4 p-md-5 rounded-3 glassmorphism-overlay text-center">
-                            <h2 class="display-4 fw-bold text-white mb-3">Estilo que Marca</h2>
-                            <p class="lead text-light mb-4">Acessórios exclusivos para complementar o seu visual.</p>
-                            <a href="#lista-produtos" class="btn btn-primary btn-lg rounded-pill px-5 fw-bold cta-button">Ver Coleção</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
-                <span class="carousel-control-prev-icon rounded-circle bg-dark bg-opacity-50 p-3" aria-hidden="true"></span>
-                <span class="visually-hidden">Previous</span>
-            </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
-                <span class="carousel-control-next-icon rounded-circle bg-dark bg-opacity-50 p-3" aria-hidden="true"></span>
-                <span class="visually-hidden">Next</span>
-            </button>
-        </div>
-    </section>
+<?php
+// Helpers locais da vitrine Editorial Street
+$imgProduto = static function ($produto) {
+    $imagem = $produto['imagem'] ?? '';
+    if ($imagem === '') {
+        return base_url('uploads/produtos/sem_imagem.png');
+    }
+    return strpos($imagem, 'http') === 0 ? $imagem : base_url('uploads/produtos/' . $imagem);
+};
+$segundaImagem = static function ($produto) use ($imgProduto) {
+    $galeria = $produto['imagens_galeria'] ?? null;
+    if (is_string($galeria) && $galeria !== '') {
+        $decodificada = json_decode($galeria, true);
+        if (is_array($decodificada)) {
+            foreach ($decodificada as $extra) {
+                $extra = is_array($extra) ? ($extra['imagem'] ?? $extra['url'] ?? '') : $extra;
+                if (is_string($extra) && $extra !== '' && $extra !== ($produto['imagem'] ?? '')) {
+                    return strpos($extra, 'http') === 0 ? $extra : base_url('uploads/produtos/' . $extra);
+                }
+            }
+        }
+    }
+    return null;
+};
+$ehHome = empty($termoBusca) && empty($categoriaAtivaId);
+$produtoHero = (!empty($produtos) && is_array($produtos)) ? $produtos[0] : null;
+$imagemPorCategoria = [];
+if (!empty($produtos) && is_array($produtos)) {
+    foreach ($produtos as $produtoCat) {
+        $catId = $produtoCat['categoria_id'] ?? null;
+        if ($catId !== null && !isset($imagemPorCategoria[$catId]) && !empty($produtoCat['imagem'])) {
+            $imagemPorCategoria[$catId] = $imgProduto($produtoCat);
+        }
+    }
+}
+?>
 
-    <!-- ===== SWIMLANES: LANÇAMENTOS ===== -->
-    <section class="swimlanes-section mb-5">
-        <div class="d-flex align-items-center justify-content-between mb-3">
-            <h2 class="fs-4 fw-bold mb-0">Lançamentos</h2>
-            <a href="#lista-produtos" class="text-decoration-none text-primary fw-semibold">Ver tudo <i class="bi bi-arrow-right"></i></a>
+<?php if ($ehHome): ?>
+    <!-- ===== HERO EDITORIAL ===== -->
+    <section class="ed-hero ed-bleed">
+        <div class="ed-hero-copy">
+            <span class="ed-hero-tag">Nova coleção · Tiragem limitada</span>
+            <h1>Veste<br>a <span class="outline">rua</span><span class="dot">.</span></h1>
+            <p>Streetwear pesado, corte certo e tecido que aguenta o corre. Peças limitadas, sem reposição — quando acaba, acabou.</p>
+            <div class="ed-hero-ctas">
+                <a class="ed-btn ed-btn-accent" href="#lancamentos">Ver lançamentos <i class="bi bi-arrow-right"></i></a>
+                <a class="ed-btn ed-btn-ghost" href="#lista-produtos">Vitrine completa</a>
+            </div>
+            <div class="ed-hero-proof">
+                <div><b>5% OFF</b><span>pagando no Pix</span></div>
+                <div><b><?= count($categorias ?? []) ?> categorias</b><span>pra montar o kit</span></div>
+                <div><b>Frete grátis</b><span>em produtos selecionados</span></div>
+            </div>
         </div>
-        <div class="swimlane-wrapper">
-            <?php if (!empty($produtos) && is_array($produtos)): ?>
-                <?php foreach (array_slice($produtos, 0, 6) as $produto): ?>
-                    <?php $esgotado = (int)$produto['estoque'] === 0; ?>
-                    <article class="product-card swimlane-card <?= $esgotado ? 'opacity-65' : '' ?>">
-                        <div class="product-card-img-wrap">
-                            <?php if (!empty($produto['imagem'])): ?>
-                                <img src="<?= strpos($produto['imagem'] ?? '', 'http') === 0
-                                    ? esc($produto['imagem'])
-                                    : base_url('uploads/produtos/' . esc($produto['imagem'])) ?>"
-                                    alt="<?= esc($produto['nome']) ?>" loading="lazy">
-                            <?php else: ?>
-                                <img src="<?= base_url('uploads/produtos/sem_imagem.png') ?>"
-                                    alt="Sem Imagem" loading="lazy">
-                            <?php endif; ?>
-                            <?php if ($esgotado): ?>
-                                <span class="product-card-badge">Esgotado</span>
-                            <?php else: ?>
-                                <span class="product-card-badge bg-primary">Novo</span>
-                            <?php endif; ?>
-                        </div>
-                        <div class="product-card-body pb-0 position-relative z-1">
-                            <h3 class="product-card-title text-truncate fs-6" title="<?= esc($produto['nome']) ?>"><?= esc($produto['nome']) ?></h3>
-                            <p class="product-card-price mb-2 fs-5">R$ <?= esc(number_format($produto['preco'], 2, ',', '.')) ?></p>
-                        </div>
-                        <a href="<?= site_url('produto/' . $produto['id']) ?>" class="stretched-link z-2"></a>
-                    </article>
-                <?php endforeach; ?>
+        <div class="ed-hero-media">
+            <img src="<?= $produtoHero ? esc($imgProduto($produtoHero)) : 'https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&q=80&w=1400&h=1600' ?>"
+                 alt="<?= $produtoHero ? esc($produtoHero['nome']) : 'Nova coleção G\'Store' ?>">
+            <?php if ($produtoHero): ?>
+                <div class="ed-hero-card">
+                    <img src="<?= esc($imgProduto($produtoHero)) ?>" alt="<?= esc($produtoHero['nome']) ?>">
+                    <div>
+                        <b><?= esc($produtoHero['nome']) ?></b>
+                        <span class="ed-price">R$ <?= esc(number_format($produtoHero['preco'], 2, ',', '.')) ?></span>
+                    </div>
+                    <?php if ((int) $produtoHero['estoque'] > 0): ?>
+                        <button type="button" data-ed-quick-add="<?= esc($produtoHero['id']) ?>">Adicionar</button>
+                    <?php else: ?>
+                        <a href="<?= site_url('produto/' . $produtoHero['id']) ?>" class="ed-btn ed-btn-ink" style="padding:10px 16px;font-size:13px;">Ver peça</a>
+                    <?php endif; ?>
+                </div>
             <?php endif; ?>
         </div>
     </section>
 
-    <!-- ===== PROMO BANNERS ===== -->
-    <section class="promo-banners mb-5">
-        <div class="row g-4">
-            <div class="col-md-6">
-                <div class="promo-banner-card overflow-hidden rounded-4 position-relative shadow-sm">
-                    <img src="https://images.unsplash.com/photo-1550639525-c97d455acf70?auto=format&fit=crop&q=80&w=800&h=400" class="w-100 h-100 object-fit-cover promo-img" alt="Promo Tênis">
-                    <div class="promo-overlay position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-center p-4">
-                        <span class="badge bg-danger mb-2 align-self-start fw-bold fs-6 shadow-sm">50% OFF</span>
-                        <h3 class="text-white fw-bold mb-1 shadow-sm">Tênis Urbanos</h3>
-                        <p class="text-light mb-3 fw-medium">Conforto e estilo para os seus pés.</p>
-                        <a href="#lista-produtos" class="btn btn-light rounded-pill align-self-start fw-bold px-4 shadow-sm">Ver Ofertas</a>
-                    </div>
-                </div>
+    <!-- ===== MARQUEE ===== -->
+    <div class="ed-marquee ed-bleed" aria-hidden="true">
+        <div class="ed-marquee-track">
+            <?php
+            $marqueeItens = ['Nova coleção no ar', 'Pix com 5% off', 'Frete grátis em selecionados', 'Tiragem limitada'];
+            foreach (($categorias ?? []) as $categoriaMarquee) {
+                $marqueeItens[] = $categoriaMarquee['nome'];
+            }
+            for ($volta = 0; $volta < 2; $volta++):
+                foreach ($marqueeItens as $itemMarquee):
+            ?>
+                <span><?= esc($itemMarquee) ?> ✦</span>
+            <?php endforeach; endfor; ?>
+        </div>
+    </div>
+
+    <!-- ===== CATEGORIAS ===== -->
+    <?php if (!empty($categorias)): ?>
+        <section class="ed-section" id="categorias">
+            <div class="ed-sec-head">
+                <div><h2>Compra por<br>categoria</h2></div>
+                <a class="ed-sec-link" href="#lista-produtos">Ver a loja inteira</a>
             </div>
-            <div class="col-md-6">
-                <div class="promo-banner-card overflow-hidden rounded-4 position-relative shadow-sm">
-                    <img src="https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&q=80&w=800&h=400" class="w-100 h-100 object-fit-cover promo-img" alt="Promo Camisetas">
-                    <div class="promo-overlay position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-center p-4">
-                        <span class="badge bg-warning text-dark mb-2 align-self-start fw-bold fs-6 shadow-sm">Compre 2 Leve 3</span>
-                        <h3 class="text-white fw-bold mb-1 shadow-sm">Camisetas Premium</h3>
-                        <p class="text-light mb-3 fw-medium">Combine e economize na nossa seleção.</p>
-                        <a href="#lista-produtos" class="btn btn-light rounded-pill align-self-start fw-bold px-4 shadow-sm">Aproveitar</a>
-                    </div>
+            <div class="ed-cat-grid">
+                <?php foreach (array_slice($categorias, 0, 4) as $categoria): ?>
+                    <a class="ed-cat" href="<?= site_url('categoria/' . $categoria['id']) ?>">
+                        <?php if (!empty($imagemPorCategoria[$categoria['id']])): ?>
+                            <img src="<?= esc($imagemPorCategoria[$categoria['id']]) ?>" alt="<?= esc($categoria['nome']) ?>" loading="lazy">
+                        <?php endif; ?>
+                        <span class="ed-cat-label"><?= esc($categoria['nome']) ?> <i class="bi bi-arrow-up-right"></i></span>
+                    </a>
+                <?php endforeach; ?>
+            </div>
+        </section>
+    <?php endif; ?>
+
+    <!-- ===== LANÇAMENTOS ===== -->
+    <?php if (!empty($produtos) && is_array($produtos)): ?>
+        <section class="ed-section" id="lancamentos">
+            <div class="ed-sec-head">
+                <div>
+                    <h2>Lançamentos</h2>
+                    <p>Drop da semana. Passa o mouse pra ver outra foto da peça e adiciona sem sair da página.</p>
                 </div>
+                <a class="ed-sec-link" href="#lista-produtos">Todos os produtos</a>
+            </div>
+            <div class="ed-grid">
+                <?php foreach (array_slice($produtos, 0, 4) as $produto): ?>
+                    <?php $esgotado = (int) $produto['estoque'] === 0; $imgAlt = $segundaImagem($produto); ?>
+                    <article class="product-card <?= $esgotado ? 'opacity-65' : '' ?>">
+                        <div class="product-card-img-wrap">
+                            <button type="button" class="btn-favorite-card btn-favorite-toggle" data-produto-id="<?= esc($produto['id']) ?>" title="Favoritar Produto" aria-label="Favoritar Produto">
+                                <i class="bi bi-heart"></i>
+                            </button>
+                            <img class="ed-img-main <?= $imgAlt ? 'has-alt' : '' ?>" src="<?= esc($imgProduto($produto)) ?>" alt="<?= esc($produto['nome']) ?>" loading="lazy">
+                            <?php if ($imgAlt): ?>
+                                <img class="ed-img-alt" src="<?= esc($imgAlt) ?>" alt="" loading="lazy">
+                            <?php endif; ?>
+                            <?php if ($esgotado): ?>
+                                <span class="product-card-badge is-out">Esgotado</span>
+                            <?php else: ?>
+                                <span class="product-card-badge is-new">Novo</span>
+                            <?php endif; ?>
+                            <?php if (!empty($produto['frete_gratis']) && (int) $produto['frete_gratis'] === 1 && !$esgotado): ?>
+                                <span class="product-card-badge" style="top:44px;">Frete grátis</span>
+                            <?php endif; ?>
+                            <?php if (!$esgotado): ?>
+                                <button type="button" class="ed-quick-add" data-ed-quick-add="<?= esc($produto['id']) ?>">Adicionar à sacola</button>
+                            <?php endif; ?>
+                        </div>
+                        <div class="product-card-body">
+                            <p class="product-card-category"><?= esc($produto['categoria_nome'] ?? '') ?></p>
+                            <h3 class="product-card-title"><a href="<?= site_url('produto/' . $produto['id']) ?>"><?= esc($produto['nome']) ?></a></h3>
+                            <p class="product-card-price">R$ <?= esc(number_format($produto['preco'], 2, ',', '.')) ?><small>no Pix R$ <?= esc(number_format($produto['preco'] * 0.95, 2, ',', '.')) ?></small></p>
+                        </div>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+        </section>
+
+        <!-- ===== QUEBRA EDITORIAL ===== -->
+        <div class="ed-break">
+            <div class="ed-break-media">
+                <img src="<?= esc($imgProduto($produtos[min(1, count($produtos) - 1)])) ?>" alt="Editorial G'Store" loading="lazy">
+            </div>
+            <div class="ed-break-copy">
+                <span class="ed-hero-tag">A marca</span>
+                <h2>Feita pra cidade, não pra vitrine</h2>
+                <p>Peça pesada, corte certo e acabamento que aguenta o corre de todo dia. Tiragem limitada: quando acaba, acabou.</p>
+                <a class="ed-btn" href="#lista-produtos">Explorar a vitrine</a>
+            </div>
+        </div>
+    <?php endif; ?>
+<?php endif; ?>
+
+    <!-- ===== VITRINE COMPLETA (filtros + grade) ===== -->
+    <section class="ed-section" style="padding-top:64px;">
+        <div class="ed-sec-head">
+            <div>
+                <h2 id="titulo-pagina"><?= esc($title) ?></h2>
+                <p>Filtra por categoria, gênero, marca e preço — a grade atualiza sem recarregar.</p>
             </div>
         </div>
     </section>
+
 
 <div class="row g-4">
 
@@ -138,49 +212,41 @@
     <!-- ===== PRODUCT GRID ===== -->
     <div class="col-lg-9 col-md-9">
 
-        <div class="d-flex align-items-center justify-content-between mb-3">
-            <h1 class="fs-4 fw-bold mb-0" id="titulo-pagina"><?= esc($title) ?></h1>
-        </div>
-
         <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-4 g-4" id="lista-produtos">
             <?php if (!empty($produtos) && is_array($produtos)): ?>
                 <?php foreach ($produtos as $produto): ?>
                     <?php $esgotado = (int)$produto['estoque'] === 0; ?>
                     <div class="col">
+                        <?php $imgAlt = $segundaImagem($produto); ?>
                         <article class="product-card <?= $esgotado ? 'opacity-65' : '' ?>">
                             <div class="product-card-img-wrap">
                                 <button type="button" class="btn-favorite-card btn-favorite-toggle" data-produto-id="<?= esc($produto['id']) ?>" title="Favoritar Produto" aria-label="Favoritar Produto">
                                     <i class="bi bi-heart"></i>
                                 </button>
-                                <?php if (!empty($produto['imagem'])): ?>
-                                    <img src="<?= strpos($produto['imagem'] ?? '', 'http') === 0
-                                        ? esc($produto['imagem'])
-                                        : base_url('uploads/produtos/' . esc($produto['imagem'])) ?>"
-                                        alt="<?= esc($produto['nome']) ?>" loading="lazy">
-                                <?php else: ?>
-                                    <img src="<?= base_url('uploads/produtos/sem_imagem.png') ?>"
-                                        alt="Sem Imagem" loading="lazy">
+                                <img class="ed-img-main <?= $imgAlt ? 'has-alt' : '' ?>" src="<?= esc($imgProduto($produto)) ?>" alt="<?= esc($produto['nome']) ?>" loading="lazy">
+                                <?php if ($imgAlt): ?>
+                                    <img class="ed-img-alt" src="<?= esc($imgAlt) ?>" alt="" loading="lazy">
                                 <?php endif; ?>
                                 <?php if ($esgotado): ?>
-                                    <span class="product-card-badge">Esgotado</span>
+                                    <span class="product-card-badge is-out">Esgotado</span>
+                                <?php endif; ?>
+                                <?php if (!empty($produto['frete_gratis']) && (int) $produto['frete_gratis'] === 1 && !$esgotado): ?>
+                                    <span class="product-card-badge" style="<?= $esgotado ? '' : 'top:12px;' ?>">Frete grátis</span>
+                                <?php endif; ?>
+                                <?php if (!$esgotado): ?>
+                                    <button type="button" class="ed-quick-add" data-ed-quick-add="<?= esc($produto['id']) ?>">Adicionar à sacola</button>
                                 <?php endif; ?>
                             </div>
                             <div class="product-card-body">
-                                <p class="product-card-category"><?= esc($produto['categoria_nome']) ?></p>
-                                <h2 class="product-card-title"><?= esc($produto['nome']) ?></h2>
+                                <p class="product-card-category"><?= esc($produto['categoria_nome'] ?? '') ?></p>
+                                <h2 class="product-card-title"><a href="<?= site_url('produto/' . $produto['id']) ?>"><?= esc($produto['nome']) ?></a></h2>
                                 <p class="product-card-price">
-                                    R$ <?= esc(number_format($produto['preco'], 2, ',', '.')) ?>
+                                    R$ <?= esc(number_format($produto['preco'], 2, ',', '.')) ?><small>no Pix R$ <?= esc(number_format($produto['preco'] * 0.95, 2, ',', '.')) ?></small>
                                 </p>
                             </div>
                             <div class="product-card-footer">
-                                <a href="<?= site_url('produto/' . $produto['id']) ?>"
-                                    class="btn-details"
-                                    id="ver-produto-<?= esc($produto['id']) ?>">
-                                    <?php if ($esgotado): ?>
-                                        <i class="bi bi-eye"></i> Ver Detalhes
-                                    <?php else: ?>
-                                        <i class="bi bi-bag-plus"></i> Ver Detalhes
-                                    <?php endif; ?>
+                                <a href="<?= site_url('produto/' . $produto['id']) ?>" class="btn-details" id="ver-produto-<?= esc($produto['id']) ?>">
+                                    Ver detalhes <i class="bi bi-arrow-right"></i>
                                 </a>
                             </div>
                         </article>
@@ -211,6 +277,17 @@
         <span class="filter-fab-badge d-none" id="filter-count-badge">0</span>
     </button>
 </div>
+
+<?php if ($ehHome): ?>
+    <div class="ed-stickybar">
+        <a href="#lancamentos" class="ed-btn ed-btn-accent">Ver lançamentos</a>
+        <button type="button" class="ed-bagmini" id="btn-sticky-sacola"><i class="bi bi-bag"></i> Sacola</button>
+    </div>
+    <script>document.body.classList.add('ed-has-stickybar');
+    document.getElementById('btn-sticky-sacola')?.addEventListener('click', () => {
+        document.getElementById('btn-cart-nav')?.click();
+    });</script>
+<?php endif; ?>
 
 <?= $this->endSection() ?>
 
@@ -504,12 +581,35 @@
 
             produtos.forEach(produto => {
                 const preco    = parseFloat(produto.preco).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+                const precoPix = (parseFloat(produto.preco) * 0.95).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
                 const imgUrl   = buildImageUrl(produto.imagem);
                 const url      = `<?= site_url('produto/') ?>${produto.id}`;
                 const esgotado = parseInt(produto.estoque) === 0;
-                const badge    = esgotado ? `<span class="product-card-badge">Esgotado</span>` : '';
+                const freteGratis = parseInt(produto.frete_gratis) === 1 && !esgotado;
+                const badge    = esgotado
+                    ? `<span class="product-card-badge is-out">Esgotado</span>`
+                    : (freteGratis ? `<span class="product-card-badge">Frete grátis</span>` : '');
                 const opacity  = esgotado ? 'opacity-65' : '';
-                const icon     = esgotado ? 'bi-eye' : 'bi-bag-plus';
+                const quickAdd = esgotado ? '' :
+                    `<button type="button" class="ed-quick-add" data-ed-quick-add="${produto.id}">Adicionar à sacola</button>`;
+
+                // Segunda foto da galeria (hover), quando existir
+                let imgAlt = '';
+                try {
+                    const galeria = typeof produto.imagens_galeria === 'string'
+                        ? JSON.parse(produto.imagens_galeria)
+                        : produto.imagens_galeria;
+                    if (Array.isArray(galeria)) {
+                        const extra = galeria.find(g => {
+                            const valor = (g && typeof g === 'object') ? (g.imagem || g.url || '') : g;
+                            return valor && valor !== produto.imagem;
+                        });
+                        if (extra) {
+                            const valor = (extra && typeof extra === 'object') ? (extra.imagem || extra.url) : extra;
+                            imgAlt = buildImageUrl(valor);
+                        }
+                    }
+                } catch (e) {}
 
                 listaProdutos.innerHTML += `
                     <div class="col">
@@ -518,17 +618,19 @@
                                 <button type="button" class="btn-favorite-card btn-favorite-toggle" data-produto-id="${produto.id}" title="Favoritar Produto" aria-label="Favoritar Produto">
                                     <i class="bi bi-heart"></i>
                                 </button>
-                                <img src="${imgUrl}" alt="${produto.nome}" loading="lazy">
+                                <img class="ed-img-main ${imgAlt ? 'has-alt' : ''}" src="${edEscapeHtml(imgUrl)}" alt="${edEscapeHtml(produto.nome)}" loading="lazy">
+                                ${imgAlt ? `<img class="ed-img-alt" src="${edEscapeHtml(imgAlt)}" alt="" loading="lazy">` : ''}
                                 ${badge}
+                                ${quickAdd}
                             </div>
                             <div class="product-card-body">
-                                <p class="product-card-category">${produto.categoria_nome ?? ''}</p>
-                                <h2 class="product-card-title">${produto.nome}</h2>
-                                <p class="product-card-price">${preco}</p>
+                                <p class="product-card-category">${edEscapeHtml(produto.categoria_nome ?? '')}</p>
+                                <h2 class="product-card-title"><a href="${url}">${edEscapeHtml(produto.nome)}</a></h2>
+                                <p class="product-card-price">${preco}<small>no Pix ${precoPix}</small></p>
                             </div>
                             <div class="product-card-footer">
                                 <a href="${url}" class="btn-details" id="ver-produto-${produto.id}">
-                                    <i class="bi ${icon}"></i> Ver Detalhes
+                                    Ver detalhes <i class="bi bi-arrow-right"></i>
                                 </a>
                             </div>
                         </article>
