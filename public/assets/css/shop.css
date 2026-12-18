@@ -1589,7 +1589,9 @@ body {
 }
 .ed-logo:active { transform: scale(0.97); }
 .ed-logo:hover { color: var(--ink); }
-.ed-logo-mark { width: 38px; height: 38px; flex: none; display: block; }
+.ed-logo-img { height: 42px; width: auto; flex: none; display: block; }
+.ed-foot-grid .ed-logo-img { height: 54px; }
+.ed-search-top .ed-logo-img { height: 36px; }
 .ed-logo-ap { color: var(--accent); }
 .ed-footer .ed-logo, .ed-search .ed-logo { color: var(--bg); }
 .ed-search .ed-logo { color: var(--ink); }
