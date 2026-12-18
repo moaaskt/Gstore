@@ -11,8 +11,8 @@
     <title>G'Store | <?= $this->renderSection('title') ?></title>
 
     <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="<?= base_url('assets/images/favicon.svg') ?>">
     <link rel="icon" type="image/png" sizes="512x512" href="<?= base_url('assets/images/favicon.png') ?>">
-    <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>">
     <link rel="apple-touch-icon" sizes="180x180" href="<?= base_url('assets/images/favicon.png') ?>">
 
     <!-- OpenGraph (Facebook, WhatsApp, LinkedIn) -->
@@ -34,7 +34,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -60,7 +60,7 @@
     <!-- ===== NAVBAR EDITORIAL ===== -->
     <nav class="navbar-gstore">
         <div class="container ed-nav">
-            <a class="ed-logo" href="<?= site_url('/') ?>">G'Store<sup>®</sup></a>
+            <a class="ed-logo" href="<?= site_url('/') ?>" aria-label="G'Store — início"><img class="ed-logo-img" src="<?= base_url('assets/images/logo-gstore.svg') ?>" alt="G'STORE"></a>
 
             <?php if (!empty($categoriasNav)): ?>
                 <div class="ed-cats d-none d-lg-flex" aria-label="Categorias">
@@ -176,7 +176,7 @@
         <div class="container">
             <div class="ed-foot-grid">
                 <div>
-                    <a class="ed-logo" href="<?= site_url('/') ?>">G'Store<sup>®</sup></a>
+                    <a class="ed-logo" href="<?= site_url('/') ?>" aria-label="G'Store — início"><img class="ed-logo-img" src="<?= base_url('assets/images/logo-gstore-claro.svg') ?>" alt="G'STORE"></a>
                     <p>Streetwear brasileiro em tiragem limitada. Desenhado na rua, feito pra durar nela.</p>
                 </div>
                 <div>
@@ -279,7 +279,7 @@
     <div class="ed-search" id="ed-search" role="dialog" aria-label="Buscar produtos" aria-hidden="true">
         <div class="ed-search-inner">
             <div class="ed-search-top">
-                <span class="ed-logo">G'Store<sup>®</sup></span>
+                <span class="ed-logo"><img class="ed-logo-img" src="<?= base_url('assets/images/logo-gstore.svg') ?>" alt="G'STORE"></span>
                 <button type="button" class="ed-icon-btn" id="btn-close-search" aria-label="Fechar busca">
                     <i class="bi bi-x-lg"></i>
                 </button>

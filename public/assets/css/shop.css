@@ -3,7 +3,6 @@
    Bootstrap 5 + Custom Premium Layer
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 /* ---------- CSS Custom Properties ---------- */
 :root {
@@ -31,7 +30,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: Archivo, system-ui, sans-serif;
     background-color: var(--bg-body);
     color: var(--text-heading);
 }
@@ -1505,7 +1504,7 @@ body {
    por escala/peso. Emil: microinteração com propósito, curvas
    customizadas, durações curtas, nada de transition: all.
    ============================================================ */
-/* Fonte Archivo/Inter carregada no layout (link) — @import aqui seria inválido */
+/* Fontes Bricolage Grotesque (display) + Archivo (texto) carregadas no layout */
 :root {
     --bg: #FAF7F2;
     --surface: #FFFDF9;
@@ -1519,6 +1518,8 @@ body {
     --ok: #1E7A46;
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    --font-display: 'Bricolage Grotesque', Archivo, sans-serif;
+    --font-body: Archivo, system-ui, sans-serif;
 
     /* Tokens legados remapeados pra identidade nova */
     --brand-primary: #E4572E;
@@ -1541,14 +1542,14 @@ html { scroll-behavior: smooth; }
 body {
     background-color: var(--bg);
     color: var(--ink);
-    font-family: Inter, system-ui, sans-serif;
+    font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
 }
 ::selection { background: var(--accent); color: #fff; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .ed-price, .product-card-price { font-variant-numeric: tabular-nums; }
-.ed-display { font-family: Archivo, sans-serif; font-stretch: 118%; font-weight: 850; letter-spacing: -0.02em; text-transform: uppercase; }
+.ed-display { font-family: var(--font-display); font-variation-settings: 'wdth' 82; font-weight: 800; letter-spacing: -0.02em; text-transform: uppercase; }
 
 /* Bootstrap alinhado à identidade (telas compartilhadas não quebram) */
 .btn-primary, .btn-primary:focus {
@@ -1580,12 +1581,20 @@ body {
 }
 .ed-nav { display: flex; align-items: center; gap: 36px; min-height: 72px; }
 .ed-logo {
-    font-family: Archivo, sans-serif; font-stretch: 122%; font-weight: 850;
-    font-size: 27px; letter-spacing: -0.03em; color: var(--ink);
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--font-display); font-variation-settings: 'wdth' 82; font-weight: 800;
+    font-size: 27px; letter-spacing: -0.02em; color: var(--ink);
     text-decoration: none; white-space: nowrap; text-transform: uppercase;
+    transition: transform 140ms var(--ease-out);
 }
+.ed-logo:active { transform: scale(0.97); }
 .ed-logo:hover { color: var(--ink); }
-.ed-logo sup { font-size: 11px; font-weight: 700; color: var(--accent); }
+.ed-logo-img { height: 42px; width: auto; flex: none; display: block; }
+.ed-foot-grid .ed-logo-img { height: 54px; }
+.ed-search-top .ed-logo-img { height: 36px; }
+.ed-logo-ap { color: var(--accent); }
+.ed-footer .ed-logo, .ed-search .ed-logo { color: var(--bg); }
+.ed-search .ed-logo { color: var(--ink); }
 .ed-cats { display: flex; gap: 26px; margin-right: auto; flex-wrap: wrap; }
 .ed-cats a { font-size: 14.5px; font-weight: 600; color: var(--ink); text-decoration: none; padding: 6px 0; position: relative; }
 .ed-cats a::after {
@@ -1643,7 +1652,7 @@ body {
 }
 .ed-hero-tag::before { content: ""; width: 26px; height: 2px; background: var(--accent); }
 .ed-hero h1 {
-    font-family: Archivo, sans-serif; font-stretch: 120%; font-weight: 850;
+    font-family: var(--font-display); font-variation-settings: 'wdth' 82; font-weight: 800;
     font-size: clamp(56px, 6.4vw, 96px); line-height: .94; letter-spacing: -0.025em;
     text-transform: uppercase; margin: 0;
 }
@@ -1652,7 +1661,7 @@ body {
 .ed-hero-copy > p { margin-top: 26px; font-size: 18px; color: var(--ink-2); max-width: 46ch; }
 .ed-hero-ctas { display: flex; gap: 14px; margin-top: 38px; flex-wrap: wrap; }
 .ed-hero-proof { display: flex; gap: 34px; margin-top: 52px; padding-top: 26px; border-top: 1px solid var(--line); flex-wrap: wrap; }
-.ed-hero-proof div b { display: block; font-family: Archivo, sans-serif; font-size: 19px; font-weight: 800; }
+.ed-hero-proof div b { display: block; font-family: var(--font-display); font-size: 19px; font-weight: 800; }
 .ed-hero-proof div span { font-size: 13px; color: var(--muted); }
 .ed-hero-media { position: relative; min-height: 640px; background: var(--sand); }
 .ed-hero-media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -1676,7 +1685,7 @@ body {
 .ed-marquee { background: var(--accent); color: #fff; overflow: hidden; padding: 13px 0; border-bottom: 1px solid var(--ink); }
 .ed-marquee-track { display: flex; width: max-content; animation: ed-marquee 26s linear infinite; }
 .ed-marquee span {
-    font-family: Archivo, sans-serif; font-stretch: 115%; font-weight: 800;
+    font-family: var(--font-display); font-variation-settings: 'wdth' 82; font-weight: 800;
     text-transform: uppercase; font-size: 16px; letter-spacing: .04em; padding: 0 26px; white-space: nowrap;
 }
 @keyframes ed-marquee { to { transform: translateX(-50%); } }
@@ -1685,7 +1694,7 @@ body {
 .ed-section { padding: 84px 0 8px; }
 .ed-sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
 .ed-sec-head h2 {
-    font-family: Archivo, sans-serif; font-stretch: 118%; font-weight: 850;
+    font-family: var(--font-display); font-variation-settings: 'wdth' 82; font-weight: 800;
     font-size: clamp(34px, 4vw, 52px); line-height: 1; letter-spacing: -0.02em;
     text-transform: uppercase; margin: 0;
 }
@@ -1698,7 +1707,7 @@ body {
 .ed-cat:hover img { transform: scale(1.05); }
 .ed-cat-label {
     position: absolute; left: 16px; bottom: 16px; background: var(--surface); border: 1px solid var(--ink);
-    padding: 9px 16px; font-family: Archivo, sans-serif; font-weight: 800; font-size: 15px;
+    padding: 9px 16px; font-family: var(--font-display); font-weight: 800; font-size: 15px;
     text-transform: uppercase; color: var(--ink); display: flex; gap: 10px; align-items: center;
     transition: background-color 160ms ease, color 160ms ease;
 }
@@ -1772,7 +1781,7 @@ body {
 .ed-break-copy { padding: 72px 60px; display: flex; flex-direction: column; justify-content: center; }
 .ed-break-copy .ed-hero-tag { color: #FF9B78; }
 .ed-break-copy h2 {
-    font-family: Archivo, sans-serif; font-stretch: 118%; font-weight: 850;
+    font-family: var(--font-display); font-variation-settings: 'wdth' 82; font-weight: 800;
     font-size: clamp(36px, 3.6vw, 54px); line-height: 1.02; text-transform: uppercase;
     letter-spacing: -0.02em; margin: 0;
 }
@@ -1795,7 +1804,7 @@ body {
 .ed-foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 48px; }
 .ed-foot-grid .ed-logo { color: var(--bg); font-size: 34px; }
 .ed-foot-grid p { margin-top: 16px; font-size: 14.5px; max-width: 34ch; }
-.ed-foot-grid h3 { color: var(--bg); font-family: Archivo, sans-serif; font-size: 14px; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 18px; }
+.ed-foot-grid h3 { color: var(--bg); font-family: var(--font-display); font-size: 14px; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 18px; }
 .ed-foot-grid ul { list-style: none; display: grid; gap: 11px; font-size: 14.5px; padding: 0; margin: 0; }
 .ed-foot-grid a { color: #D8D2C4; text-decoration: none; transition: color 160ms ease; }
 .ed-foot-grid a:hover { color: #FF9B78; }
@@ -1819,7 +1828,7 @@ body {
 }
 .ed-drawer.on { transform: translateX(0); }
 .ed-drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 22px 26px; border-bottom: 1px solid var(--line); }
-.ed-drawer-head h2 { font-family: Archivo, sans-serif; font-stretch: 115%; font-weight: 850; font-size: 21px; text-transform: uppercase; margin: 0; }
+.ed-drawer-head h2 { font-family: var(--font-display); font-variation-settings: 'wdth' 82; font-weight: 800; font-size: 21px; text-transform: uppercase; margin: 0; }
 .ed-ship { padding: 18px 26px; border-bottom: 1px solid var(--line); font-size: 14px; }
 .ed-ship b { color: var(--accent-dark); }
 .ed-drawer-items { flex: 1; overflow-y: auto; padding: 8px 26px; }
@@ -1836,7 +1845,7 @@ body {
 .ed-remove { font-size: 12.5px; color: var(--muted); background: none; border: none; text-decoration: underline; text-underline-offset: 3px; padding: 0; }
 .ed-remove:hover { color: var(--accent-dark); }
 .ed-drawer-empty { text-align: center; padding: 64px 20px; color: var(--muted); }
-.ed-drawer-empty b { display: block; color: var(--ink); font-family: Archivo, sans-serif; font-size: 19px; text-transform: uppercase; margin-bottom: 8px; }
+.ed-drawer-empty b { display: block; color: var(--ink); font-family: var(--font-display); font-size: 19px; text-transform: uppercase; margin-bottom: 8px; }
 .ed-drawer-foot { padding: 22px 26px; border-top: 1px solid var(--ink); background: var(--surface); }
 .ed-drawer-foot .ed-row { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 6px; }
 .ed-drawer-foot .ed-total { font-size: 18px; font-weight: 800; margin: 12px 0 18px; }
@@ -1854,7 +1863,7 @@ body {
 .ed-search-box { display: flex; align-items: center; gap: 16px; border-bottom: 3px solid var(--ink); padding-bottom: 16px; }
 .ed-search-box i { font-size: 28px; color: var(--ink); }
 .ed-search-box input {
-    flex: 1; border: none; background: none; font-family: Archivo, sans-serif; font-stretch: 112%;
+    flex: 1; border: none; background: none; font-family: var(--font-display); font-variation-settings: 'wdth' 82;
     font-weight: 750; font-size: clamp(26px, 4vw, 40px); text-transform: uppercase;
     min-width: 0; color: var(--ink); box-shadow: none !important;
 }
