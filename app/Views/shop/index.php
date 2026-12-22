@@ -42,66 +42,32 @@ if (!empty($produtos) && is_array($produtos)) {
 ?>
 
 <?php if ($ehHome): ?>
-    <!-- ===== HERO EDITORIAL ===== -->
-    <section class="ed-hero ed-bleed">
-        <div class="ed-hero-copy">
-            <span class="ed-hero-tag">Nova coleção · Tiragem limitada</span>
-            <h1>Veste<br>a <span class="outline">rua</span><span class="dot">.</span></h1>
-            <p>Streetwear pesado, corte certo e tecido que aguenta o corre. Peças limitadas, sem reposição — quando acaba, acabou.</p>
-            <div class="ed-hero-ctas">
-                <a class="ed-btn ed-btn-accent" href="#lancamentos">Ver lançamentos <i class="bi bi-arrow-right"></i></a>
-                <a class="ed-btn ed-btn-ghost" href="#lista-produtos">Vitrine completa</a>
-            </div>
-            <div class="ed-hero-proof">
-                <div><b>5% OFF</b><span>pagando no Pix</span></div>
-                <div><b><?= count($categorias ?? []) ?> categorias</b><span>pra montar o kit</span></div>
-                <div><b>Frete grátis</b><span>em produtos selecionados</span></div>
-            </div>
+    <!-- ===== HERO ARQUIVO DA CASA (linguagem Stussy-like, gesto proprio) ===== -->
+    <section class="st-hero ed-bleed">
+        <img class="st-hero-bg" src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&fit=crop&q=80&w=2400&h=1350"
+             alt="Modelo sentado em arquitetura com janela circular, look street premium">
+        <div class="st-signature" aria-hidden="true">
+            <span class="st-hand">g<b>'</b>store</span>
+            <small>Arquivo da casa · desde a rua</small>
         </div>
-        <div class="ed-hero-media">
-            <img src="<?= $produtoHero ? esc($imgProduto($produtoHero)) : 'https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&q=80&w=1400&h=1600' ?>"
-                 alt="<?= $produtoHero ? esc($produtoHero['nome']) : 'Nova coleção G\'Store' ?>">
-            <?php if ($produtoHero): ?>
-                <div class="ed-hero-card">
-                    <img src="<?= esc($imgProduto($produtoHero)) ?>" alt="<?= esc($produtoHero['nome']) ?>">
-                    <div>
-                        <b><?= esc($produtoHero['nome']) ?></b>
-                        <span class="ed-price">R$ <?= esc(number_format($produtoHero['preco'], 2, ',', '.')) ?></span>
-                    </div>
-                    <?php if ((int) $produtoHero['estoque'] > 0): ?>
-                        <button type="button" data-ed-quick-add="<?= esc($produtoHero['id']) ?>">Adicionar</button>
-                    <?php else: ?>
-                        <a href="<?= site_url('produto/' . $produtoHero['id']) ?>" class="ed-btn ed-btn-ink" style="padding:10px 16px;font-size:13px;">Ver peça</a>
-                    <?php endif; ?>
-                </div>
-            <?php endif; ?>
+        <div class="st-hero-foot">
+            <h1>NÃO É BANNER.<br>É A TRIBO.</h1>
+            <a class="st-cta" href="#lancamentos">Ver o drop</a>
         </div>
     </section>
 
-    <!-- ===== MARQUEE ===== -->
-    <div class="ed-marquee ed-bleed" aria-hidden="true">
-        <div class="ed-marquee-track">
-            <?php
-            $marqueeItens = ['Nova coleção no ar', 'Pix com 5% off', 'Frete grátis em selecionados', 'Tiragem limitada'];
-            foreach (($categorias ?? []) as $categoriaMarquee) {
-                $marqueeItens[] = $categoriaMarquee['nome'];
-            }
-            for ($volta = 0; $volta < 2; $volta++):
-                foreach ($marqueeItens as $itemMarquee):
-            ?>
-                <span><?= esc($itemMarquee) ?> ✦</span>
-            <?php endforeach; endfor; ?>
-        </div>
+    <div class="st-strip ed-bleed" aria-hidden="true">
+        <span>Comunidade primeiro</span><span>Pix com 5% off</span><span>Frete grátis em selecionados</span><span>Sem reposição</span>
     </div>
 
     <!-- ===== CATEGORIAS ===== -->
     <?php if (!empty($categorias)): ?>
-        <section class="ed-section" id="categorias">
-            <div class="ed-sec-head">
-                <div><h2>Compra por<br>categoria</h2></div>
-                <a class="ed-sec-link" href="#lista-produtos">Ver a loja inteira</a>
+        <section class="ed-section st-section" id="categorias">
+            <div class="st-sec-head">
+                <h2>Categorias</h2>
+                <span>direto ao ponto</span>
             </div>
-            <div class="ed-cat-grid">
+            <div class="ed-cat-grid st-cat-grid">
                 <?php foreach (array_slice($categorias, 0, 4) as $categoria): ?>
                     <a class="ed-cat" href="<?= site_url('categoria/' . $categoria['id']) ?>">
                         <?php if (!empty($imagemPorCategoria[$categoria['id']])): ?>
@@ -114,18 +80,15 @@ if (!empty($produtos) && is_array($produtos)) {
         </section>
     <?php endif; ?>
 
-    <!-- ===== LANÇAMENTOS ===== -->
+    <!-- ===== DROP (grade dura) ===== -->
     <?php if (!empty($produtos) && is_array($produtos)): ?>
-        <section class="ed-section" id="lancamentos">
-            <div class="ed-sec-head">
-                <div>
-                    <h2>Lançamentos</h2>
-                    <p>Drop da semana. Passa o mouse pra ver outra foto da peça e adiciona sem sair da página.</p>
-                </div>
-                <a class="ed-sec-link" href="#lista-produtos">Todos os produtos</a>
+        <section class="ed-section st-section" id="lancamentos" style="padding-top:0;">
+            <div class="st-sec-head">
+                <h2>Drop da semana</h2>
+                <span>quando acaba, acabou</span>
             </div>
-            <div class="ed-grid">
-                <?php foreach (array_slice($produtos, 0, 4) as $produto): ?>
+            <div class="ed-grid st-grid">
+<?php foreach (array_slice($produtos, 0, 4) as $produto): ?>
                     <?php $esgotado = (int) $produto['estoque'] === 0; $imgAlt = $segundaImagem($produto); ?>
                     <article class="product-card <?= $esgotado ? 'opacity-65' : '' ?>">
                         <div class="product-card-img-wrap">
@@ -145,7 +108,7 @@ if (!empty($produtos) && is_array($produtos)) {
                                 <span class="product-card-badge" style="top:44px;">Frete grátis</span>
                             <?php endif; ?>
                             <?php if (!$esgotado): ?>
-                                <button type="button" class="ed-quick-add" data-ed-quick-add="<?= esc($produto['id']) ?>">Adicionar à sacola</button>
+                                <button type="button" class="ed-quick-add" data-ed-quick-add="<?= esc($produto['id']) ?>">Adicionar +</button>
                             <?php endif; ?>
                         </div>
                         <div class="product-card-body">
@@ -156,20 +119,32 @@ if (!empty($produtos) && is_array($produtos)) {
                     </article>
                 <?php endforeach; ?>
             </div>
+                    </div>
         </section>
 
-        <!-- ===== QUEBRA EDITORIAL ===== -->
-        <div class="ed-break">
-            <div class="ed-break-media">
-                <img src="<?= esc($imgProduto($produtos[min(1, count($produtos) - 1)])) ?>" alt="Editorial G'Store" loading="lazy">
+        <!-- ===== ARQUIVO DA CASA ===== -->
+        <section class="st-archive ed-bleed" id="arquivo">
+            <div class="st-sec-head st-sec-head-light">
+                <h2>Arquivo da casa</h2>
+                <span>comunidade, não campanha</span>
             </div>
-            <div class="ed-break-copy">
-                <span class="ed-hero-tag">A marca</span>
-                <h2>Feita pra cidade, não pra vitrine</h2>
-                <p>Peça pesada, corte certo e acabamento que aguenta o corre de todo dia. Tiragem limitada: quando acaba, acabou.</p>
-                <a class="ed-btn" href="#lista-produtos">Explorar a vitrine</a>
+            <div class="st-collage">
+                <figure><img src="https://images.unsplash.com/photo-1543807535-eceef0bc6599?auto=format&fit=crop&q=80&w=1400" alt="Três amigos rindo na rua" loading="lazy"><span class="st-hand-note">a tribo</span><figcaption>Rua · arquivo 001</figcaption></figure>
+                <figure><img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&q=80&w=1000" alt="Rapaz de jaqueta em frente a grafite" loading="lazy"><figcaption>Grafite · arquivo 002</figcaption></figure>
+                <figure><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&q=80&w=1000" alt="Garota de camiseta vermelha sob céu azul" loading="lazy"><figcaption>Verão · arquivo 003</figcaption></figure>
+                <figure><img src="https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&q=80&w=1000" alt="Rapaz de bucket hat e moletom preto" loading="lazy"><figcaption>Bucket · arquivo 004</figcaption></figure>
+                <figure><img src="https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&q=80&w=1000" alt="Rapaz de camiseta preta encostado na parede" loading="lazy"><figcaption>Camiseta · arquivo 005</figcaption></figure>
             </div>
-        </div>
+        </section>
+
+        <!-- ===== MANIFESTO ===== -->
+        <section class="st-manifesto">
+            <div class="st-hand st-manifesto-hand">vestido<br>por quem<br><b>vive</b> a rua</div>
+            <div>
+                <p>A G'STORE não nasceu numa sala de reunião. Nasceu do corre: peça boa, preço justo e gente de verdade usando. Cada drop é curto, cada foto é da comunidade e cada peça sai pra rua — não pra vitrine.</p>
+                <p style="margin-top:22px;"><a class="st-cta" href="#lista-produtos">Entrar no drop</a></p>
+            </div>
+        </section>
     <?php endif; ?>
 <?php endif; ?>
 
@@ -280,7 +255,7 @@ if (!empty($produtos) && is_array($produtos)) {
 
 <?php if ($ehHome): ?>
     <div class="ed-stickybar">
-        <a href="#lancamentos" class="ed-btn ed-btn-accent">Ver lançamentos</a>
+        <a href="#lancamentos" class="ed-btn ed-btn-accent">Ver o drop</a>
         <button type="button" class="ed-bagmini" id="btn-sticky-sacola"><i class="bi bi-bag"></i> Sacola</button>
     </div>
     <script>document.body.classList.add('ed-has-stickybar');
