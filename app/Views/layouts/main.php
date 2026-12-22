@@ -212,9 +212,35 @@
                     </ul>
                 </div>
             </div>
+            <div class="ed-pay-row">
+                <div class="ed-pay-info">
+                    <b>Formas de pagamento</b>
+                    <span>Pix com <i>5% off</i> · cartão de crédito em até 12x</span>
+                </div>
+                <div class="ed-pay" role="list" aria-label="Formas de pagamento aceitas: Pix, Visa, Mastercard, American Express, Elo e Hipercard">
+                    <span class="pay-badge pix" role="listitem" title="Pix">
+                        <svg viewBox="0 0 74 26" aria-hidden="true"><path fill="#32BCAD" d="M13 1.8 24.2 13 13 24.2 1.8 13Z"/><path fill="#fff" d="M13 6.6 19.4 13 13 19.4 6.6 13Z"/><path fill="#32BCAD" d="M13 9.7 16.3 13 13 16.3 9.7 13Z"/><text x="29" y="18.5" font-family="Archivo,Arial,sans-serif" font-size="14" font-weight="800" fill="#0B3D39">pix</text></svg>
+                    </span>
+                    <span class="pay-badge" role="listitem" title="Visa">
+                        <svg viewBox="0 0 52 18" aria-hidden="true"><text x="1" y="15" font-family="Archivo,Arial,sans-serif" font-size="17" font-weight="900" font-style="italic" letter-spacing="1" fill="#1A1F71">VISA</text></svg>
+                    </span>
+                    <span class="pay-badge" role="listitem" title="Mastercard">
+                        <svg viewBox="0 0 44 26" aria-hidden="true"><circle cx="17" cy="13" r="10" fill="#EB001B"/><circle cx="27" cy="13" r="10" fill="#F79E1B" fill-opacity=".85"/></svg>
+                    </span>
+                    <span class="pay-badge" role="listitem" title="American Express">
+                        <svg viewBox="0 0 58 18" aria-hidden="true"><rect width="58" height="18" rx="2" fill="#2E77BC"/><text x="29" y="13" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="9.5" font-weight="900" letter-spacing=".5" fill="#fff">AMEX</text></svg>
+                    </span>
+                    <span class="pay-badge" role="listitem" title="Elo">
+                        <svg viewBox="0 0 48 22" aria-hidden="true"><path fill="#FFCB05" d="M6 3a8 8 0 0 1 8 8H6Z"/><path fill="#00A4E0" d="M6 19a8 8 0 0 1 0-16v16Z" opacity=".9"/><path fill="#EF4123" d="M14 19a8 8 0 0 1-8-8h8Z"/><text x="19" y="16.5" font-family="Archivo,Arial,sans-serif" font-size="14" font-weight="900" fill="#111">elo</text></svg>
+                    </span>
+                    <span class="pay-badge" role="listitem" title="Hipercard">
+                        <svg viewBox="0 0 72 18" aria-hidden="true"><text x="1" y="14.5" font-family="Archivo,Arial,sans-serif" font-size="13.5" font-weight="900" font-style="italic" fill="#B3131B">Hipercard</text></svg>
+                    </span>
+                </div>
+            </div>
             <div class="ed-foot-base">
                 <span>© <?= date('Y') ?> G'Store — Todos os direitos reservados · Feito no Brasil</span>
-                <div class="ed-pay"><span>PIX</span><span>VISA</span><span>MASTER</span><span>BOLETO</span></div>
+                <span>Compra protegida · seus dados de pagamento não ficam salvos na loja</span>
             </div>
         </div>
     </footer>
